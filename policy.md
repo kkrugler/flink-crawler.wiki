@@ -19,7 +19,7 @@ Disallow: /
 
 To ban flink_crawler_bot from visiting a portion of your website, adjust the URL in the Disallow line to that specific portion of the website.
 
-Please don’t rely on meta tags like <META NAME=”ROBOTS” CONTENT=”NOINDEX, NOFOLLOW”> – they will be ignored due to technology limitations.
+Please don’t rely on meta tags like \<META NAME=”ROBOTS” CONTENT=”NOINDEX, NOFOLLOW”> – they will be ignored due to technology limitations.
 
 ## Contact Us
 
