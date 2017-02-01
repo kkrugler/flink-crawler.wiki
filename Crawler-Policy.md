@@ -4,7 +4,7 @@ If you are reading this, you’ve probably seen the Flink Crawler robot visiting
 
 ## Why are we crawling the web?
 
-If you're only seeing us grab a couple of pages from your site occasionally, then chances are this is just us running some integration tests.  However, if you see any significant load at all on your servers, then someone is probably using our OpenSource project to crawl the web.  If so, their user agent shouldn't be pointing you here.  Please contact us so that we can help figure out how to use this software more responsibly.
+If you're only seeing us grab a couple of pages from your site occasionally, then chances are this is just us running some integration tests. However, if you see any significant load at all on your servers, then someone is probably using this open source project to crawl the web. If so, their user agent shouldn't be pointing you here. Please contact us so that we can help the responsible party figure out how to use this software appropriately.
 
 ## Are you wasting my bandwidth?
 
@@ -14,10 +14,12 @@ Our crawler should use very little bandwidth to monitor your site. We are very a
 
 Our software obeys the robots.txt exclusion standard, described at http://www.robotstxt.org/wc/exclusion.html#robotstxt. To ban the Flink Crawler robot from visiting your entire website, place the following in your robots.txt file:
 
-User-agent: flink_crawler_bot
+```
+User-agent: flink-crawler
 Disallow: /
+```
 
-To ban flink_crawler_bot from visiting a portion of your website, adjust the URL in the Disallow line to that specific portion of the website.
+To ban the flink-crawler from visiting just a portion of your website, adjust the URL in the Disallow line to that specific portion of the website.
 
 Please don’t rely on meta tags like \<META NAME=”ROBOTS” CONTENT=”NOINDEX, NOFOLLOW”> – they will be ignored due to technology limitations.
 
