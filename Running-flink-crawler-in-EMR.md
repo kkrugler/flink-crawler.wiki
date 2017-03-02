@@ -3,6 +3,7 @@ These are just some random notes I made when I was trying to do this the first t
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
 1. Run mvn package to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
 1. Upload ./target/flink-crawler-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar.
+1. Upload your seed URLs to s3://su-flink-crawler/seed-urls.txt.
 1. Use the EMR Console to create a cluster: 
     1. Cluster name: Test flink-crawler.
     1. logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
@@ -15,7 +16,16 @@ These are just some random notes I made when I was trying to do this the first t
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole)
 1. (Download flink-1.2.0-bin-hadoop27-scala_2.11.tgz to your local drive using the [Flink Downloads](http://flink.apache.org/downloads.html#binaries) page.)
 1. (Upload flink-1.2.0-bin-hadoop27-scala_2.11.tgz to s3://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz.)
-1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to log into the master node, download and install Flink, and then launch the flink-crawler:
+1. Set up a Manual FoxyProxy configuration to use port 8157 (I haven't been able to get this working yet.) 
+1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-54-224-179-107.compute-1.amazonaws.com
-    1. (to be continued...)
+    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@**ec2-54-224-179-107**.compute-1.amazonaws.com
+1. Log into the master node, download & install Flink, download the crawler & seed URLs, and then launch the flink-crawler:
+    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@**ec2-54-224-179-107**.compute-1.amazonaws.com
+    1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz .
+    1. tar xzf flink-1.2.0-bin-hadoop27-scala_2.11.tgz
+    1. cd flink-1.2.0
+    1. export HADOOP_CONF_DIR=/etc/hadoop/conf
+    1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
+    1. hadoop fs -copyToLocal s3n://su-flink-crawler/seed-urls.txt .
+    1. bin/flink run -m yarn-cluster -yn 1 flink-crawler-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 0 -maxcontentsize 8000
