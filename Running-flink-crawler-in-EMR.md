@@ -16,7 +16,22 @@ These are just some random notes I made when I was trying to do this the first t
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole)
 1. (Download flink-1.2.0-bin-hadoop27-scala_2.11.tgz to your local drive using the [Flink Downloads](http://flink.apache.org/downloads.html#binaries) page.)
 1. (Upload flink-1.2.0-bin-hadoop27-scala_2.11.tgz to s3://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz.)
-1. Set up a Manual FoxyProxy configuration to use port 8157 (I haven't been able to get this working yet.) 
+1. Set up a Manual FoxyProxy configuration to redirect EC2 host URLs to port 8157 on localhost
+    1. (Install FoxyProxy)
+    1. Select Tools>FoxyProxy Standard>Options
+    1. Click the **Add New Proxy** button
+    1. General tab:
+        1. Proxy Name: EMR SOCKS proxy
+        1. Make sure **Enabled** and **Perform remote DNS lookups on hostnames loading through this proxy** are selected
+    1. Proxy Details tab:
+        1. Select Manual Proxy Configuration
+        1. Server or IP Address: localhost
+        1. Port: 8157
+        1. Select SOCKS proxy (SOCKS v5)
+    1. URL Patterns tab:
+        1. Click the **Import** button and use navigate to where you download the emr-patterns.json file
+        1. Click the **OK** button
+    1. Click the **Close** button
 1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@**ec2-54-224-179-107**.compute-1.amazonaws.com
