@@ -34,9 +34,9 @@ These are just some random notes I made when I was trying to do this the first t
     1. Click the **Close** button
 1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@**ec2-54-224-179-107**.compute-1.amazonaws.com
+    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-_nnn_-_nnn_-_nnn_-_nnn_.compute-1.amazonaws.com
 1. Log into the master node, download & install Flink, download the crawler & seed URLs, and then launch the flink-crawler:
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@**ec2-54-224-179-107**.compute-1.amazonaws.com
+    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-_nnn_-_nnn_-_nnn_-_nnn_.compute-1.amazonaws.com
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz .
     1. tar xzf flink-1.2.0-bin-hadoop27-scala_2.11.tgz
     1. cd flink-1.2.0
