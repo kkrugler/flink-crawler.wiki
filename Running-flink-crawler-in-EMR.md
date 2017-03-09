@@ -29,7 +29,7 @@ These are just some random notes I made when I was trying to do this the first t
         1. Port: 8157
         1. Select SOCKS proxy (SOCKS v5)
     1. URL Patterns tab:
-        1. Click the **Import** button and use navigate to where you download the emr-patterns.json file
+        1. Click the **Import** button and use navigate to ./docs/emr-foxyproxy-patterns.json
         1. Click the **OK** button
     1. Click the **Close** button
 1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
