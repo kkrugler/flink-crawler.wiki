@@ -32,11 +32,11 @@ These are just some random notes I made when I was trying to do this the first t
         1. Click the **Import** button and use navigate to ./docs/emr-foxyproxy-patterns.json
         1. Click the **OK** button
     1. Click the **Close** button
-1. Once the **Master public DNS** appears, use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
+1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
-1. Display the  (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
+1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. Log into the master node, download & install Flink, download the crawler & seed URLs, and then launch the flink-crawler:
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz .
