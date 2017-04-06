@@ -37,13 +37,15 @@ These are just some random notes I made when I was trying to do this the first t
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
-1. Log into the master node, download & install Flink, download the crawler & seed URLs, and then launch the flink-crawler:
+1. Log into the master node, download & install Flink, download the crawler, download the seed URLs (or try to load them directly from S3, which doesn't yet work - note environment variables to support this code below), and then launch the flink-crawler:
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.2.0-bin-hadoop27-scala_2.11.tgz .
     1. tar xzf flink-1.2.0-bin-hadoop27-scala_2.11.tgz
     1. cd flink-1.2.0
     1. export HADOOP_CONF_DIR=/etc/hadoop/conf
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
+    1. export AWS_ACCESS_KEY_ID=xxxxx
+    1. export AWS_SECRET_KEY=yyyyy
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/seed-urls.txt .
     1. bin/flink run -m yarn-cluster -yn 2 -p 4 flink-crawler-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
