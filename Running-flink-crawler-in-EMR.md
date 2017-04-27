@@ -1,4 +1,4 @@
-**Note:** Apparently, the [AWS EMR configuration](http://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-flink.html) now supports Flink 1.2.0, so I created a [second Wiki page](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-1.2.0-Configuration) to try doing that instead.
+**Note:** Apparently, the [AWS EMR configuration](http://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-flink.html) now supports Flink 1.2.0, so I created a [Running flink crawler using EMR's Flink 1.2.0 Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-1.2.0-Configuration) to try doing that instead.
 
 These are just some random notes I made when I was trying to do this the first time. They're going to need plenty of cleanup.
 
