@@ -18,6 +18,10 @@ These are just some random notes I made when I was trying to do this the first t
     1. Logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
     1. Disable **Termination Protection**
     1. Scale down behavior: Terminate at instance hour
+    1. Add a Bootstrap Action to download our crawler jar (doesn't work):
+        1. Name: Download crawler jar
+        1. Script location: file:command-runner.jar
+        1. Optional arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
     1. EC2 key pair: scaleu-shared
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole
 1. Set up a Manual FoxyProxy configuration to redirect EC2 host URLs to port 8157 on localhost
