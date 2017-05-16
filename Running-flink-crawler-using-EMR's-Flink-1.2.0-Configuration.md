@@ -13,6 +13,9 @@ These are just some random notes I made when I was trying to do this the first t
         1. Name: Crawl some domains
         1. JAR location: command-runner.jar
         1. Arguments: flink run -m yarn-cluster -yn 2 -p 4 s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar -seedurls s3n://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+    1. Instance group configuration: Uniform instance groups
+    1. Network: Launch into EC2-Classic
+    1. EC2 availability zone: No preference
     1. Configure one m1.large Master node and two m1.large Core nodes
     1. Cluster name: Test flink-crawler
     1. Logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
