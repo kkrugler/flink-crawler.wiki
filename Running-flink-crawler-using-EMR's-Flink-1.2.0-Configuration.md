@@ -22,7 +22,7 @@ These are just some random notes I made when I was trying to do this the first t
     1. Logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
     1. Disable **Termination Protection**
     1. Scale down behavior: Terminate at instance hour
-    1. Add a Bootstrap Action to download our crawler jar (doesn't work so skip this):
+    1. Add a Bootstrap Action to download our crawler jar (**doesn't work so skip this**):
         1. Name: Download crawler jar
         1. Script location: file:command-runner.jar
         1. Optional arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
@@ -44,14 +44,14 @@ These are just some random notes I made when I was trying to do this the first t
         1. Click the **Import** button and use navigate to ./docs/emr-foxyproxy-patterns.json
         1. Click the **OK** button
     1. Click the **Close** button
-1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
+1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which appears to take ~15 minutes), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 1. Click the **Submit new Job** tab on the left
-1. Upload the flink-crawler-1.0-SNAPSHOT.jar file (you have to use the **access it here** link)
+1. Upload the flink-crawler-1.0-SNAPSHOT.jar file (you have to use the **you can visit here** link)
 1. Once the Jar finishes uploading, click the checkbox to the left of it in the **Uploaded Jars** list
 1. Enter the following into the **Program Arguments** field: -seedurls s3n://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
 1. Click the Submit button
