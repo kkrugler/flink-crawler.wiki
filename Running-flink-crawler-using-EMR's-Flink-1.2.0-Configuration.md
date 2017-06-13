@@ -7,12 +7,22 @@ These are just some random notes I made when I was trying to do this the first t
 1. Use the EMR Console to create a cluster: 
     1. Click the **Create cluster** button
     1. Click the **Go to advanced options** link near the top of the **Create Cluster - Quick Options** page
-    1. Release: emr-5.4.0
+    1. Release: emr-5.5.0
     1. Select the Flink 1.2.0 check box
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
-        1. Name: Long-Running Flink Session
+        1. Name: Install flink-crawler
         1. JAR location: command-runner.jar
-        1. Arguments: flink-yarn-session -n 2 -d
+        1. Arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar /home/hadoop
+        1. Action on failure: Cancel and wait
+    1. (Note: I'm going to try to get S3 credentials working soon, so that the crawler can load the seed URLs directly from S3, but for now:) **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
+        1. Name: Install seed URLs
+        1. JAR location: command-runner.jar
+        1. Arguments: aws s3 cp s3://su-flink-crawler/seed-urls.txt /home/hadoop
+        1. Action on failure: Cancel and wait
+    1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
+        1. Name: Run flink-crawler
+        1. JAR location: command-runner.jar
+        1. Arguments: bin/flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
         1. Action on failure: Continue
     1. Instance group configuration: Uniform instance groups
     1. Network: Launch into EC2-Classic
@@ -22,10 +32,6 @@ These are just some random notes I made when I was trying to do this the first t
     1. Logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
     1. Disable **Termination Protection**
     1. Scale down behavior: Terminate at instance hour
-    1. Add a Bootstrap Action to download our crawler jar (**doesn't work so skip this**):
-        1. Name: Download crawler jar
-        1. Script location: file:command-runner.jar
-        1. Optional arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
     1. EC2 key pair: scaleu-shared
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole
 1. Set up a Manual FoxyProxy configuration to redirect EC2 host URLs to port 8157 on localhost
