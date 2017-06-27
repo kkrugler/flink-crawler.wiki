@@ -22,7 +22,9 @@ These are just some random notes I made when I was trying to do this the first t
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Run flink-crawler
         1. JAR location: command-runner.jar
-        1. Arguments: bin/flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+        1. Arguments: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+        1. Arguments if reading seed list directly from S3: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls s3://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+
         1. Action on failure: Continue
     1. Instance group configuration: Uniform instance groups
     1. Network: Launch into EC2-Classic
@@ -50,7 +52,7 @@ These are just some random notes I made when I was trying to do this the first t
         1. Click the **Import** button and use navigate to ./docs/emr-foxyproxy-patterns.json
         1. Click the **OK** button
     1. Click the **Close** button
-1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which appears to take ~15 minutes), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
+1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which appears to take ~15 minutes, and the EMR console seems to require a complete page reload in order to display the current status properly), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
     1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
