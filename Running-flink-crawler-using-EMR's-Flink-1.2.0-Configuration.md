@@ -18,12 +18,14 @@ These are just some random notes I made when I was trying to do this the first t
         1. Name: Install seed URLs
         1. JAR location: command-runner.jar
         1. Arguments: aws s3 cp s3://su-flink-crawler/seed-urls.txt /home/hadoop
+        1. Arguments if running in Common Crawl mode: aws s3 cp s3://su-flink-crawler/common-crawl-seed-urls.txt /home/hadoop
         1. Action on failure: Cancel and wait
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Run flink-crawler
         1. JAR location: command-runner.jar
         1. Arguments: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
         1. Arguments if reading seed list directly from S3: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls s3://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+        2. Arguments if running in Common Crawl mode: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -commoncrawl-seedurls /home/hadoop/common-crawl-seed-urls.txt -forcecrawldelay 10 -maxcontentsize 8000 -maxwaittime 60000
 
         1. Action on failure: Continue
     1. Instance group configuration: Uniform instance groups
