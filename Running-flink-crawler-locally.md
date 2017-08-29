@@ -5,5 +5,5 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 1. Switch back to your flink-1.2.1 distribution directory (e.g., `cd ~/Projects/flink-1.2.1/build-target`) and run `./bin/start-local.sh` to launch Flink.
 1. Point your browser at http://localhost:8081 and verify that you can see the Apache Flink Web Dashboard.
 1. Create a set of seed URLs to crawl from (e.g., ~/Desktop/flink/seed-urls.txt or ~/Desktop/flink/common-crawl-seed-urls.txt).
-1. Launch the crawler by running: `./bin/flink run -m yarn-cluster -yn 2 -p 4 ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000`
-1. Or, launch it in Common Crawl mode by running: `./bin/flink run -m yarn-cluster -yn 2 -p 4 ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls ~/Desktop/common-crawl-seed-urls.txt -forcecrawldelay 10 -maxcontentsize 8000 -maxwaittime 60000`
+1. Launch the crawler by running: `./bin/flink run -m yarn-cluster -yn 2 -p 2 ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000`
+1. Or, launch it in Common Crawl mode by running: `./bin/flink run -m yarn-cluster -yn 2 -p 2 ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls ~/Desktop/common-crawl-seed-urls.txt -forcecrawldelay 10 -maxcontentsize 8000 -maxwaittime 60000`
