@@ -68,4 +68,4 @@ These are just some random notes I made when I was trying to do this the first t
 
 (Unfortunately, this apparently killed the Application Master without providing much log output. The Flink UI was in some kind of zombie mode in my browser, probably because the JavaScript was left running.)
 
-**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so that's the file you'll need to modify (or leverage) in order to control the log level, etc. One way to set the default log level is to set the log4j.rootLogger System Property (which the default Flink log4.properties honors), by adding a JVM parameter to the ${JVM_ARGS} shell variable and exporting it to the flink script (e.g., `export JVM_ARGS=-Dlog4j.rootLogger=DEBUG,file"`).
+**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-1.0-SNAPSHOT.jar will be ignored.)
