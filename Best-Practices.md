@@ -7,6 +7,7 @@ This is the page where we list "best practices" used when developing.
     git checkout master  
     git pull  
     git checkout -b NN_description-of-issue (where NN is the issue number)  
+    make changes to fix issue
     run tests 
     commit changes to local branch
     git push origin <branch name>  
