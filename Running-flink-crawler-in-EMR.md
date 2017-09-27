@@ -1,6 +1,8 @@
-**Note:** Apparently, the [AWS EMR configuration](http://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-flink.html) now supports Flink 1.2.0, so I created a [Running flink crawler using EMR's Flink 1.2.0 Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-1.2.0-Configuration) to try doing that instead.
+**Note:** The [AWS EMR configuration](http://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-flink.html) now supports Flink 1.3.1, so take a look at [Running flink crawler using EMR's Flink Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-Configuration) to try doing that instead.
 
 These are just some random notes I made when I was trying to do this the first time. They're going to need plenty of cleanup.
+
+Note - the notes below are for Flink 1.2.0, so make sure to update the references to 1.2.0 to the latest version that we are using. And use the latest EMR release.
 
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
 1. Run mvn package to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
