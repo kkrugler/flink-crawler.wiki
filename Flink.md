@@ -2,7 +2,7 @@ A collection of information about Flink.
 
 ## Documentation
 
-https://ci.apache.org/projects/flink/flink-docs-release-1.1/apis/streaming/index.html
+https://ci.apache.org/projects/flink/flink-docs-release-1.3/
 
 ## Tutorials
 
