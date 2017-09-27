@@ -1,3 +1,5 @@
+Amazon EMR now supports Flink 1.3.1.
+
 These are just some random notes I made when I was trying to do this the first time. They're going to need plenty of cleanup.
 
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
@@ -7,8 +9,8 @@ These are just some random notes I made when I was trying to do this the first t
 1. Use the EMR Console to create a cluster: 
     1. Click the **Create cluster** button
     1. Click the **Go to advanced options** link near the top of the **Create Cluster - Quick Options** page
-    1. Release: emr-5.5.0
-    1. Select the Flink 1.2.0 check box
+    1. Release: emr-5.8.0
+    1. Select the Flink 1.3.1 check box
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Install flink-crawler
         1. JAR location: command-runner.jar
