@@ -2,7 +2,7 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 
 1. [Download](https://archive.apache.org/dist/flink/flink-1.3.1/) and unzip flink-1.3.1 (Scala 2.10) somewhere on your local workstation (e.g., to ~/Tools/flink-1.3.1/).
 1. Switch directories to your flink-crawler project (e.g., `cd ~/Projects/flink-crawler`) and then run `mvn package` to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
-1. Switch back to your flink-1.3.1 distribution directory (e.g., `cd ~/Tools/flink-1.3.1/build-target`) and run `./bin/start-local.sh` to launch Flink.
+1. Switch back to your flink-1.3.1 distribution directory (e.g., `cd ~/Tools/flink-1.3.1`) and run `./bin/start-local.sh` to launch Flink.
 1. Point your browser at http://localhost:8081 and verify that you can see the Apache Flink Web Dashboard.
 1. Create a set of seed URLs to crawl from (e.g., ~/Desktop/flink/seed-urls.txt or ~/Desktop/flink/common-crawl-seed-urls.txt).
 1. Launch the crawler by running: `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000 -outputfile ~/Desktop/flink/test-content.txt`
