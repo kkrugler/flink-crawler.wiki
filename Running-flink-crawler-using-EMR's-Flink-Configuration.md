@@ -62,12 +62,11 @@ These are just some random notes I made when I was trying to do this the first t
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
-1. Click the **Submit new Job** tab on the left
-1. Upload the flink-crawler-1.0-SNAPSHOT.jar file (you have to use the **you can visit here** link)
-1. Once the Jar finishes uploading, click the checkbox to the left of it in the **Uploaded Jars** list
-1. Enter the following into the **Program Arguments** field: -seedurls s3n://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
-1. Click the Submit button
 
-(Unfortunately, this apparently killed the Application Master without providing much log output. The Flink UI was in some kind of zombie mode in my browser, probably because the JavaScript was left running.)
+**Note:** Even if things don't work out, you can still try again using the same cluster:
+
+1. (In the EMR console, you should see "Cluster: Test flink-crawler".)
+1. (Upload a fixed version of flink-crawler-1.0-SNAPSHOT.jar s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar.)
+1. Click the **Steps** tab and clone (both the **Install flink-crawler** and) the **Run flink-crawler** step(s).                                                                          
 
 **Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-1.0-SNAPSHOT.jar will be ignored.)
