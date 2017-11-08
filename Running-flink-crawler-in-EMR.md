@@ -5,8 +5,8 @@ These are just some random notes I made when I was trying to do this the first t
 Note - the notes below are for Flink 1.3.1, so make sure to update the references to 1.3.1 to the latest version that we are using. And use the latest EMR release that supports the version of Flink you are targetting.
 
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
-1. Run mvn package to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
-1. Upload ./target/flink-crawler-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar.
+1. Run mvn package to build ./target/flink-crawler-tool-1.0-SNAPSHOT.jar.
+1. Upload ./target/flink-crawler-tool-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Upload your seed URLs to s3://su-flink-crawler/seed-urls.txt.
 1. Use the EMR Console to create a cluster: 
     1. Cluster name: Test flink-crawler.
@@ -47,11 +47,11 @@ Note - the notes below are for Flink 1.3.1, so make sure to update the reference
     1. tar xzf flink-1.3.1-bin-hadoop27-scala_2.10.tgz
     1. cd flink-1.3.1
     1. export HADOOP_CONF_DIR=/etc/hadoop/conf
-    1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar .
+    1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar .
     1. export AWS_ACCESS_KEY_ID=xxxxx
     1. export AWS_SECRET_KEY=yyyyy
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/seed-urls.txt .
-    1. bin/flink run -m yarn-cluster -yn 2 -p 4 flink-crawler-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+    1. bin/flink run -m yarn-cluster -yn 2 -p 4 flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
-**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-1.0-SNAPSHOT.jar will be ignored.)
+**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored.)
