@@ -4,6 +4,7 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 
 1. [Download](https://archive.apache.org/dist/flink/flink-1.3.1/flink-1.3.1-bin-hadoop27-scala_2.11.tgz) and unzip flink-1.3.1 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to ~/Tools/flink-1.3.1/).
 1. Update the `conf/flink-conf.yaml` file inside of your flink distribution directory. The `taskmanager.numberOfTaskSlots` property should be set to `10`.
+1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add a line like `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG` to control logging for our code.
 
 ### Starting Flink
 
@@ -19,8 +20,9 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
     * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 1 -forcecrawldelay 10 -maxcontentsize 8000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
 1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file.
-1. When you're done, shut down the flink environment by running: `./bin/stop-local.sh`. Sometimes this doesn't work (it will say `No jobmanager daemon to stop on host <name of your system>`). In that case you need to run `ps auxwww | grep "flink"` and see if it lists the Flink process (it will have the parameter `org.apache.flink.runtime.jobmanager.JobManager` somewhere in the command line). If that exists, run `kill -9 <pid>`.
 
-**Note:** Flink has its own `./conf/log4j.properties`, so modify that file directly in order to control the log level, etc. (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored]((https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204))). For example, you could add a line like this to set the logging level for our project's code to DEBUG:
+### Stopping Flink
 
-`log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG`
+1. When you're done, shut down the flink environment by running `./bin/stop-local.sh` from inside of the flink distribution directory.
+1. Sometimes this doesn't work (it will say `No jobmanager daemon to stop on host <name of your system>`). In that case you need to run `ps auxwww | grep "flink"` and see if it lists the Flink process (it will have the parameter `org.apache.flink.runtime.jobmanager.JobManager` somewhere in the command line). If that exists, run `kill -9 <pid>`.
+
