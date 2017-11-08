@@ -7,6 +7,7 @@ These are just some random notes I made when I was trying to do this the first t
 1. Upload ./target/flink-crawler-tool-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Upload your seed URLs to s3://su-flink-crawler/seed-urls.txt.
 1. Use the EMR Console to create a cluster: 
+    1. (**Note:** It's also possible to clone a previously created cluster, saving you lots of typing!)
     1. Click the **Create cluster** button
     1. Click the **Go to advanced options** link near the top of the **Create Cluster - Quick Options** page
     1. Release: emr-5.8.0
