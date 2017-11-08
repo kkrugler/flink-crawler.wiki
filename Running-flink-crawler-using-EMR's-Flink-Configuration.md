@@ -3,8 +3,8 @@ Amazon EMR now supports Flink 1.3.1.
 These are just some random notes I made when I was trying to do this the first time. They're going to need plenty of cleanup.
 
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
-1. Run mvn package to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
-1. Upload ./target/flink-crawler-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar.
+1. Run mvn package to build ./target/flink-crawler-tool-1.0-SNAPSHOT.jar.
+1. Upload ./target/flink-crawler-tool-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Upload your seed URLs to s3://su-flink-crawler/seed-urls.txt.
 1. Use the EMR Console to create a cluster: 
     1. Click the **Create cluster** button
@@ -14,7 +14,7 @@ These are just some random notes I made when I was trying to do this the first t
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Install flink-crawler
         1. JAR location: command-runner.jar
-        1. Arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar /home/hadoop
+        1. Arguments: aws s3 cp s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar /home/hadoop
         1. Action on failure: Cancel and wait
     1. (Note: I'm going to try to get S3 credentials working soon, so that the crawler can load the seed URLs directly from S3, but for now:) **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Install seed URLs
@@ -25,9 +25,9 @@ These are just some random notes I made when I was trying to do this the first t
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Run flink-crawler
         1. JAR location: command-runner.jar
-        1. Arguments: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000
-        1. Arguments if reading seed list directly from S3: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -seedurls s3://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000
-        2. Arguments if running in Common Crawl mode: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir /home/hadoop/common-crawl-cache -seedurls /home/hadoop/common-crawl-seed-urls.txt -forcecrawldelay 10 -maxcontentsize 8000
+        1. Arguments: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls /home/hadoop/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000
+        1. Arguments if reading seed list directly from S3: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls s3://su-flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000
+        2. Arguments if running in Common Crawl mode: flink run -m yarn-cluster -yn 2 -p 4 /home/hadoop/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir /home/hadoop/common-crawl-cache -seedurls /home/hadoop/common-crawl-seed-urls.txt -forcecrawldelay 10 -maxcontentsize 8000
 
         1. Action on failure: Continue
     1. Instance group configuration: Uniform instance groups
@@ -66,7 +66,7 @@ These are just some random notes I made when I was trying to do this the first t
 **Note:** Even if things don't work out, you can still try again using the same cluster:
 
 1. (In the EMR console, you should see "Cluster: Test flink-crawler".)
-1. (Upload a fixed version of flink-crawler-1.0-SNAPSHOT.jar s3://su-flink-crawler/flink-crawler-1.0-SNAPSHOT.jar.)
+1. (Upload a fixed version of flink-crawler-tool-1.0-SNAPSHOT.jar s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.)
 1. Click the **Steps** tab and clone (both the **Install flink-crawler** and) the **Run flink-crawler** step(s).                                                                          
 
-**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-1.0-SNAPSHOT.jar will be ignored.)
+**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored.)
