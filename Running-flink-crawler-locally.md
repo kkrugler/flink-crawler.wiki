@@ -1,17 +1,17 @@
 Here are some instructions that are mostly based on [Quickstart>Start a Local Flink Cluster](https://ci.apache.org/projects/flink/flink-docs-release-1.3/quickstart/setup_quickstart.html#start-a-local-flink-cluster) on the Flink site, trying to accomplish the same thing as I was doing in EMR (see [Running flink crawler using EMR's Flink Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-Configuration)).
 
 1. [Download](https://archive.apache.org/dist/flink/flink-1.3.1/) and unzip flink-1.3.1 (Scala 2.10) somewhere on your local workstation (e.g., to ~/Tools/flink-1.3.1/).
-1. Switch directories to your flink-crawler project (e.g., `cd ~/Projects/flink-crawler`) and then run `mvn package` to build ./target/flink-crawler-1.0-SNAPSHOT.jar.
+1. Switch directories to your flink-crawler project (e.g., `cd ~/Projects/flink-crawler`) and then run `mvn package` to build ./target/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Switch back to your flink distribution directory (e.g., `cd ~/Tools/flink-1.3.1`) and run `./bin/start-local.sh` to launch Flink.
 1. Point your browser at http://localhost:8081 and verify that you can see the Apache Flink Web Dashboard.
 1. Create a set of seed URLs to crawl from (e.g., ~/Desktop/flink/seed-urls.txt or ~/Desktop/flink/common-crawl-seed-urls.txt).
 1. Launch the crawler by running (from the flink distribution directory) one of these two commans:
-    * normal - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Desktop/flink/test-content.txt`
-    * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 1 -forcecrawldelay 10 -maxcontentsize 8000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
+    * normal - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Desktop/flink/test-content.txt`
+    * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 1 -forcecrawldelay 10 -maxcontentsize 8000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
 1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file.
 1. When you're done, shut down the flink environment by running: `./bin/stop-local.sh`
 
-**Note:** [Flink has its own ./conf/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (any log4j.properties file in flink-crawler-1.0-SNAPSHOT.jar will be ignored). For example, you could add a line like this to set the logging level for our project's code to DEBUG:
+**Note:** [Flink has its own ./conf/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored). For example, you could add a line like this to set the logging level for our project's code to DEBUG:
 
 `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG`
