@@ -19,10 +19,28 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
     * normal - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Desktop/flink/test-content.txt`
     * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 10 -forcecrawldelay 0 -maxcontentsize 100000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
-1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file.
+1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file. This contains the output from the flink-crawler code. The `flink-<username>-jobmanager-<blah>.out` file is usually empty, but if you force a thread dump via `kill -QUIT <pid>` then this is where the output goes.
 
 ### Stopping Flink
 
 1. When you're done, shut down the flink environment by running `./bin/stop-local.sh` from inside of the flink distribution directory.
 1. Sometimes this doesn't work (it will say `No jobmanager daemon to stop on host <name of your system>`). In that case you need to run `ps auxwww | grep "flink"` and see if it lists the Flink process (it will have the parameter `org.apache.flink.runtime.jobmanager.JobManager` somewhere in the command line). If that exists, run `kill -9 <pid>`.
 
+### Typical Dev Flow
+
+Let's assume you're running locally, and you notice issues that you'd like to address. This assumes you have three terminal windows open - one at the flink-crawler project (for building flink-crawler), one at the flink distribution (for running the flink-crawler job), and one at the flink distribution's log sub-dir (for messing with the Flink logs).
+
+1. In the project terminal window, execute `mvn clean package`
+1. In the Flink JobManager browser window, cancel the running job.
+    1. http://localhost:8081/#/running-jobs
+    1. Select the flink-crawler job (should be the only one)
+    1. Click the "Cancel" button in the upper-right corner.
+1. In the flink distribution terminal window, stop Flink by executing `./bin/stop-local.sh`
+1. In the flink log files terminal window:
+    1. Execute `ls`, and verify you're in the right directory and you see the expected log files.
+    1. Execute `rm *.*`
+1. In the flink distribution terminal window, start Flink by executing `./bin/start-local.sh`
+1. Wait for the build to finish.
+1. In the flink distribution terminal window, start flink-crawler as per the commands above.
+
+I usually have the two log files (for the JobManager and the TaskManager) open in BBEdit.
