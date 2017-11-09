@@ -17,7 +17,7 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 1. Create a set of seed URLs to crawl from (e.g., ~/Desktop/flink/seed-urls.txt or ~/Desktop/flink/common-crawl-seed-urls.txt).
 1. Launch the crawler by running (from the flink distribution directory) one of these two commans:
     * normal - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Desktop/flink/test-content.txt`
-    * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 1 -forcecrawldelay 10 -maxcontentsize 8000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
+    * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 10 -forcecrawldelay 0 -maxcontentsize 100000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
 1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file.
 
