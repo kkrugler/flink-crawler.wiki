@@ -64,10 +64,14 @@ These are just some random notes I made when I was trying to do this the first t
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
+**Note:** Failures in the main program typically result in the Yarn application getting terminated, so the logs available via the Yarn Resource Manager's Application History won't provide much information. Instead, wait for the stderr link to appear in the Log files column of the Run flink-crawler step (Steps tab of the EMR AWS Console's Clusters > Cluster:Test flink-crawler window), and review this log file for the stack trace describing the problem.
+
 **Note:** Even if things don't work out, you can still try again using the same cluster:
 
 1. (In the EMR console, you should see "Cluster: Test flink-crawler".)
 1. (Upload a fixed version of flink-crawler-tool-1.0-SNAPSHOT.jar s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.)
-1. Click the **Steps** tab and clone (both the **Install flink-crawler** and) the **Run flink-crawler** step(s).                                                                          
+1. Click the **Steps** tab and clone (both the **Install flink-crawler** and) the **Run flink-crawler** step(s).   
+
+**Note:** You can even clone the entire cluster definition (e.g., on some later date). Go ahead and have it include all steps, but go through and delete any duplicate steps (that were created by cloning steps - see above) before you actually launch the cluster.                                                                       
 
 **Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored.)
