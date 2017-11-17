@@ -35,30 +35,30 @@ This should generate the **ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar** under th
         
 	+ Set up Java 8 
 
-	`
-	sudo yum install java-1.8.0
-	sudo yum remove java-1.7.0-openjdk
-	`
-	
+			sudo yum install java-1.8.0
+			sudo yum remove java-1.7.0-openjdk
+		
 	+ Install flink 1.3.1  
+	
 
-	`wget https://archive.apache.org/dist/flink/flink-1.3.1/flink-1.3.1-bin-hadoop27-scala_2.11.tgz`
+			wget https://archive.apache.org/dist/flink/flink-1.3.1/flink-1.3.1-bin-hadoop27-scala_2.11.tgz
+			tar -xvf flink-1.3.1-bin-hadoop27-scala_2.11.tgz
+		
 
-	+ Update the flink config settings by modify conf/flink-conf.yaml so that  
+	+ Update the flink config settings by modify `flink-1.3.1/conf/flink-conf.yaml` so that  
 
-	`
-	jobmanager.heap.mb: 2048  
-	taskmanager.heap.mb: 26624  
-	taskmanager.numberOfTaskSlots: 32  
-	`
+			jobmanager.heap.mb: 2048  
+			taskmanager.heap.mb: 26624  
+			taskmanager.numberOfTaskSlots: 32  
+		
+
 	
 	+ Create a directory for the ccdemo files and the seed urls file 
 
-	`
-	mkdir ccdemo
-	cd ccdemo 
-	echo https://fa.wikipedia.org/ > common-crawl-seed-urls.txt
-	`  
+			mkdir ccdemo
+			cd ccdemo 
+			echo https://fa.wikipedia.org/ > common-crawl-seed-urls.txt
+
 
 - From another terminal window on your local machine upload the ccdemo jar  
 
@@ -69,60 +69,21 @@ This should generate the **ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar** under th
 
 - Start up flink
 
-	`
-	cd ~/flink-1.3.1
-	./bin/start-local.sh
-	`
+
+			cd ~/flink-1.3.1
+			./bin/start-local.sh
+
+	
 You can verify this by pointing your browser to `<public-ip-of-ec2-instance>:8081`
 
 - Execute the job
 
-    `
-	./bin/flink run ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ../ccdemo/common-crawl-cache -seedurls ../ccdemo/common-crawl-seed-urls.txt -maxfetchers 10 -maxthreads 20 -forcecrawldelay 0  -maxcontentsize 300000 -outputfile ../ccdemo/ccdemo-content
-    `
+`
+	./bin/flink run ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ../ccdemo/common-crawl-cache -seedurls ../ccdemo/common-crawl-seed-urls.txt -maxfetchers 10 -maxthreads 20 -forcecrawldelay 0 -parallelism 4 -maxcontentsize 300000 -outputfile ../ccdemo/ccdemo-content
+`
   
 You can stop the job by clicking Cancel in the Flink dashboard.  
 
 To stop Flink execute `./bin/stop-local.sh`
 
 
-### Current issues
-I am unable to set the parallelism to 4 (as suggested by Ken). I end up with the following error  
-
-    `
-	java.lang.RuntimeException: -3
-			at org.apache.flink.streaming.runtime.io.RecordWriterOutput.pushToRecordWriter(RecordWriterOutput.java:104)
-			at org.apache.flink.streaming.runtime.io.RecordWriterOutput.collect(RecordWriterOutput.java:83)
-			at org.apache.flink.streaming.runtime.io.RecordWriterOutput.collect(RecordWriterOutput.java:41)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:891)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:869)
-			at org.apache.flink.streaming.api.operators.TimestampedCollector.collect(TimestampedCollector.java:51)
-			at com.scaleunlimited.flinkcrawler.functions.ValidUrlsFilter.flatMap(ValidUrlsFilter.java:33)
-			at com.scaleunlimited.flinkcrawler.functions.ValidUrlsFilter.flatMap(ValidUrlsFilter.java:15)
-			at org.apache.flink.streaming.api.operators.StreamFlatMap.processElement(StreamFlatMap.java:50)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.pushToOperator(OperatorChain.java:528)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.collect(OperatorChain.java:503)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.collect(OperatorChain.java:483)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:891)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:869)
-			at org.apache.flink.streaming.api.operators.TimestampedCollector.collect(TimestampedCollector.java:51)
-			at com.scaleunlimited.flinkcrawler.functions.NormalizeUrlsFunction.flatMap(NormalizeUrlsFunction.java:32)
-			at com.scaleunlimited.flinkcrawler.functions.NormalizeUrlsFunction.flatMap(NormalizeUrlsFunction.java:9)
-			at org.apache.flink.streaming.api.operators.StreamFlatMap.processElement(StreamFlatMap.java:50)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.pushToOperator(OperatorChain.java:528)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.collect(OperatorChain.java:503)
-			at org.apache.flink.streaming.runtime.tasks.OperatorChain$CopyingChainingOutput.collect(OperatorChain.java:483)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:891)
-			at org.apache.flink.streaming.api.operators.AbstractStreamOperator$CountingOutput.collect(AbstractStreamOperator.java:869)
-			at org.apache.flink.streaming.api.operators.TimestampedCollector.collect(TimestampedCollector.java:51)
-			at org.apache.flink.streaming.api.operators.async.Emitter.output(Emitter.java:132)
-			at org.apache.flink.streaming.api.operators.async.Emitter.run(Emitter.java:83)
-			at java.lang.Thread.run(Thread.java:748)
-	Caused by: java.lang.ArrayIndexOutOfBoundsException: -3
-			at org.apache.flink.runtime.io.network.api.writer.RecordWriter.sendToTarget(RecordWriter.java:111)
-			at org.apache.flink.runtime.io.network.api.writer.RecordWriter.emit(RecordWriter.java:89)
-			at org.apache.flink.streaming.runtime.io.StreamRecordWriter.emit(StreamRecordWriter.java:85)
-			at org.apache.flink.streaming.runtime.io.RecordWriterOutput.pushToRecordWriter(RecordWriterOutput.java:101)
-			... 26 more
-
-    `
