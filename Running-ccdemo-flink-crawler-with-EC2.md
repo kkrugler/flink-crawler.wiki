@@ -21,8 +21,10 @@ This should generate the **ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar** under th
 - Choose an Instance Type :  **c3.4xlarge**
 - Select Review and Launch
 - Edit the Security groups section to use flink-ccdemo-ec2 as the security group before launching.
--- You can modify the ssh setting to only be open to your i/p for security.
--- I haven't tried this as yet - but you can also set up the instance store volumes so that we output the content of the crawl to a separate volume than the volume that has the flink setup and crawler-commons cache.
+    + You can modify the ssh setting to only be open to your i/p for security.
+- Add Storage
+    + Add the available two instance store volumes (`Instance Store 0` and `Instance Store 1`)
+- When launching you will be prompted to select the key-pair - select the existing `scaleu-shared` keypair
 
 ### Set up instance with components  
 
