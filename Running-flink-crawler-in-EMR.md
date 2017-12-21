@@ -51,7 +51,7 @@ Note - the notes below are for Flink 1.3.1, so make sure to update the reference
     1. export AWS_ACCESS_KEY_ID=xxxxx
     1. export AWS_SECRET_KEY=yyyyy
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/seed-urls.txt .
-    1. bin/flink run -m yarn-cluster -yn 2 -p 4 flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -maxwaittime 60000
+    1. bin/flink run -m yarn-cluster -yn 2 -p 4 flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
 **Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored.)
