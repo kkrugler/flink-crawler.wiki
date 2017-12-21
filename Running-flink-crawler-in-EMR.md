@@ -24,7 +24,7 @@
     1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.4-bin-hadoop27-scala_2.11.tgz .
     1. tar xzf flink-1.4-bin-hadoop27-scala_2.11.tgz
-    1. cd flink-1.3.1
+    1. cd flink-1.4
     1. export HADOOP_CONF_DIR=/etc/hadoop/conf
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar .
     1. export AWS_ACCESS_KEY_ID=xxxxx
