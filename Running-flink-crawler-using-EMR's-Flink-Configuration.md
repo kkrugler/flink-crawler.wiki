@@ -40,25 +40,8 @@ These are just some random notes I made when I was trying to do this the first t
     1. Scale down behavior: Terminate at instance hour
     1. EC2 key pair: scaleu-shared
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole
-1. Set up a Manual FoxyProxy configuration to redirect EC2 host URLs to port 8157 on localhost
-    1. (Install FoxyProxy)
-    1. Select Tools>FoxyProxy Standard>Options
-    1. Click the **Add New Proxy** button
-    1. General tab:
-        1. Proxy Name: EMR SOCKS proxy
-        1. Make sure **Enabled** and **Perform remote DNS lookups on hostnames loading through this proxy** are selected
-    1. Proxy Details tab:
-        1. Select Manual Proxy Configuration
-        1. Server or IP Address: localhost
-        1. Port: 8157
-        1. Select SOCKS proxy (SOCKS v5)
-    1. URL Patterns tab:
-        1. Click the **Import** button and use navigate to ./docs/emr-foxyproxy-patterns.json
-        1. Click the **OK** button
-    1. Click the **Close** button
-1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which appears to take ~15 minutes, and the EMR console seems to require a complete page reload in order to display the current status properly), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
-    1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
+1. (Make sure your **EMR socks proxy localhost** FoxyProxy configuration is active - see [Accessing the Yarn Flink UI in EMR via an SSH tunnel](https://github.com/ScaleUnlimited/flink-crawler/wiki/Accessing-the-Yarn-Flink-UI-in-EMR-via-an-SSH-tunnel))
+1. [Launch an SSH tunnel into the master node's public IP](https://github.com/ScaleUnlimited/flink-crawler/wiki/Accessing-the-Yarn-Flink-UI-in-EMR-via-an-SSH-tunnel)
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
