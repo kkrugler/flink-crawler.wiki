@@ -1,6 +1,4 @@
-Amazon EMR now supports Flink 1.3.1.
-
-These are just some random notes I made when I was trying to do this the first time. They're going to need plenty of cleanup.
+**Note:** Amazon EMR now supports Flink 1.3.1, but the following always fails with class loading problems (see [How do we run flink-crawler in AWS?](https://github.com/ScaleUnlimited/flink-crawler/issues/12)). These instructions should also be considered suspect, since we're back to [Running flink crawler in EMR](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-in-EMR).
 
 1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
 1. Run `mvn package` to build `./target/flink-crawler-tool-1.0-SNAPSHOT.jar`.
