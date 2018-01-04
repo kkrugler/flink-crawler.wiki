@@ -6,8 +6,6 @@ Each DomainRankFunction task maintains a memory-based **SourceDomainMap** that m
 
 A separate thread in the DomainRankFunction is processing <SourceDomain, TargetDomain> Tuples from ParseFunction, <TargetDomain, ExtraMass> Tuples from DomainRankFunction, and (artificially partitioned?) <EpsilonMass> Tuples from DomainRankFunction:
 
-For each <SourceDomain, TargetDomain> Tuple, it ensures that there's an entry in its SourceDomainMap, then it makes sure that the TargetDomain is in the set it references.
-
-For each <TargetDomain, ExtraMass> Tuple, it adds ExtraMass to the mass of that element in the SourceDomainMap.
-
-For each <ExtraMass> Tuple, it distributes its partition's portion of the extra mass among all of the elements in SourceDomainMap.
+* For each <SourceDomain, TargetDomain> Tuple, it ensures that there's an entry in its SourceDomainMap, then it makes sure that the TargetDomain is in the set it references.
+* For each <TargetDomain, ExtraMass> Tuple, it adds ExtraMass to the mass of that element in the SourceDomainMap.
+* For each <ExtraMass> Tuple, it distributes its partition's portion of the extra mass among all of the elements in SourceDomainMap.
