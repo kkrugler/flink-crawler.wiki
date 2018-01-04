@@ -1,6 +1,6 @@
 **Note:** Although the [AWS EMR configuration](http://docs.aws.amazon.com/ElasticMapReduce/latest/ReleaseGuide/emr-flink.html) now supports Flink 1.3.1, [Running flink crawler using EMR's Flink Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-Configuration) always failed due to class loading problems (perhaps related to flink's package shadowing implementation). Happily, they seem to have resolved such problems in Flink 1.4.
 
-1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
+1. Log into the AWS Console using your credentials.
 1. Run mvn package to build ./target/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Upload ./target/flink-crawler-tool-1.0-SNAPSHOT.jar to s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.
 1. Upload your seed URLs to s3://su-flink-crawler/seed-urls.txt.
@@ -21,7 +21,7 @@
 1. Display the Yarn Resource Manager UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:8088
 1. Display the Hadoop HDFS NameNode UI in your browser via http://ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com:50070 (see http://docs.aws.amazon.com//emr/latest/ManagementGuide/emr-web-interfaces.html for more info)
 1. Log into the master node, download & install Flink, download the crawler, download the seed URLs (or try to load them directly from S3, which doesn't yet work - note environment variables to support this code below), and then launch the flink-crawler:
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
+    1. ssh -i <aws_private_rsa_key> hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
     1. hadoop fs -copyToLocal s3n://su-flink-crawler/flink-1.4.0-bin-hadoop27-scala_2.11.tgz .
     1. tar xzf flink-1.4.0-bin-hadoop27-scala_2.11.tgz
     1. cd flink-1.4.0
