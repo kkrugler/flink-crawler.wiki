@@ -17,6 +17,6 @@ The Yarn and Flink web applications run on the EC2 master node, and the ports us
         1. Port: 8157
     1. Make sure **EMR socks proxy localhost** is turned **On**
     1. Make sure that **Use Enabled Proxies By Patterns and Priority** is selected in the pop-up menu
-1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which usually takes ~15 minutes, and the EMR console seems to require a complete page reload in order to display the current status properly), use that and your local copy of the scaleu-shared keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
-    1. (chmod 0600 ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared)
-    1. ssh -i ~/Documents/AWS-ScaleUnlimited/id_rsa-scaleu-shared -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
+1. Once the **Master public DNS** appears (and the instances are provisioned and bootstrapped, which usually takes ~15 minutes, and the EMR console seems to require a complete page reload in order to display the current status properly), use that and your local copy of the AWS private keypair file (which should be accessible only to its owner) to set up an SSH tunnel in a separate Terminal window:
+    1. (chmod 0600 <aws private keypair file>)
+    1. ssh -i <path to aws private keypair file> -N -D 8157 hadoop@ec2-nnn-nnn-nnn-nnn.compute-1.amazonaws.com
