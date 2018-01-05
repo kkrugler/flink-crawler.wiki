@@ -1,9 +1,9 @@
 **Note:** Amazon EMR now supports Flink 1.3.1, but the following always fails with class loading problems (see [How do we run flink-crawler in AWS?](https://github.com/ScaleUnlimited/flink-crawler/issues/12)). These instructions should also be considered suspect, since we're back to [Running flink crawler in EMR](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-in-EMR).
 
-1. Use the AWS@ScaleUnlimited.com account to log into the AWS Console.
+1. Log into the AWS Console using your credentials.
 1. Run `mvn package` to build `./target/flink-crawler-tool-1.0-SNAPSHOT.jar`.
-1. Upload `./target/flink-crawler-tool-1.0-SNAPSHOT.jar` to `s3://su-flink-crawler/<your GitHub username>/flink-crawler-tool-1.0-SNAPSHOT.jar`. By using your GitHub username, we avoid collisions in S3.
-1. Upload your seed URLs to `s3://su-flink-crawler/<your GitHub username>/seed-urls.txt`.
+1. Upload `./target/flink-crawler-tool-1.0-SNAPSHOT.jar` to `s3://<your S3 bucket>/flink-crawler-tool-1.0-SNAPSHOT.jar`. 
+1. Upload your seed URLs to `s3://<your S3 bucket>/seed-urls.txt`.
 1. Use the EMR Console to create a cluster: 
     1. (**Note:** It's also possible to clone a previously created cluster, saving you lots of typing!)
     1. Click the **Create cluster** button
@@ -13,13 +13,13 @@
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: `Install flink-crawler`
         1. JAR location: `command-runner.jar`
-        1. Arguments: `aws s3 cp s3://su-flink-crawler/<your GitHub username>/flink-crawler-tool-1.0-SNAPSHOT.jar /home/hadoop`
+        1. Arguments: `aws s3 cp s3://<your S3 bucket>/flink-crawler-tool-1.0-SNAPSHOT.jar /home/hadoop`
         1. Action on failure: Cancel and wait
     1. (Note: I'm going to try to get S3 credentials working soon, so that the crawler can load the seed URLs directly from S3, but for now:) **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: Install seed URLs
         1. JAR location: `command-runner.jar`
         1. Arguments: `aws s3 cp s3://su-flink-crawler/<your GitHub username>/seed-urls.txt /home/hadoop`
-        1. Arguments if running in Common Crawl mode: `aws s3 cp s3://su-flink-crawler/<your GitHub username>/common-crawl-seed-urls.txt /home/hadoop`
+        1. Arguments if running in Common Crawl mode: `aws s3 cp s3://<your S3 bucket>/common-crawl-seed-urls.txt /home/hadoop`
         1. Action on failure: Cancel and wait
     1. **Select Custom JAR** from the **Step type** menu under **Add steps (optional)** and click the **Configure** button:
         1. Name: `Run flink-crawler`
@@ -33,10 +33,10 @@
     1. EC2 availability zone: No preference
     1. Configure one m1.large Master node and two m1.large Core nodes
     1. Cluster name: Test flink-crawler
-    1. Logging to: s3://**su-flink-crawler/**aws-logs-113058476935-us-east-1/elasticmapreduce/
+    1. Logging to: s3://<your S3 bucket>/<name of log dir>/
     1. Disable **Termination Protection**
     1. Scale down behavior: Terminate at instance hour
-    1. EC2 key pair: scaleu-shared
+    1. EC2 key pair: <your key pair name>
     1. Permissions: Default (default IAM roles, EMR_DefultRole and EMR_EC2_DefaultRole
 1. (Make sure your **EMR socks proxy localhost** FoxyProxy configuration is active - see [Accessing the Yarn Flink UI in EMR via an SSH tunnel](https://github.com/ScaleUnlimited/flink-crawler/wiki/Accessing-the-Yarn-Flink-UI-in-EMR-via-an-SSH-tunnel))
 1. [Launch an SSH tunnel into the master node's public IP](https://github.com/ScaleUnlimited/flink-crawler/wiki/Accessing-the-Yarn-Flink-UI-in-EMR-via-an-SSH-tunnel)
@@ -49,7 +49,7 @@
 **Note:** Even if things don't work out, you can still try again using the same cluster:
 
 1. (In the EMR console, you should see "Cluster: Test flink-crawler".)
-1. (Upload a fixed version of flink-crawler-tool-1.0-SNAPSHOT.jar s3://su-flink-crawler/flink-crawler-tool-1.0-SNAPSHOT.jar.)
+1. (Upload a fixed version of flink-crawler-tool-1.0-SNAPSHOT.jar s3://<your S3 bucket>/flink-crawler-tool-1.0-SNAPSHOT.jar.)
 1. Click the **Steps** tab and clone (both the **Install flink-crawler** and) the **Run flink-crawler** step(s).   
 
 **Note:** You can even clone the entire cluster definition (e.g., on some later date). Go ahead and have it include all steps, but go through and delete any duplicate steps (that were created by cloning steps - see above) before you actually launch the cluster.                                                                       
