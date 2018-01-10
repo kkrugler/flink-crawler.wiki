@@ -10,6 +10,6 @@ Each DomainRankFunction task maintains a memory-based **SourceDomainMap** that m
 
 A separate thread in the DomainRankFunction is processing <SourceDomain, TargetDomain> Tuples from ParseFunction, <TargetDomain, ExtraMass> Tuples from DomainRankFunction, and <FakeDomain, EpsilonMassPortion> Tuples from DomainRankFunction:
 
-* For each <SourceDomain, TargetDomain> Tuple, it ensures that SourceDomainMap.containsKey(SourceDomain), adding a new entry if necessary, then it makes sure that the TargetDomain is among the set of target domain set in this entry.
+* For each <SourceDomain, TargetDomain> Tuple, it ensures that SourceDomainMap.containsKey(SourceDomain), adding a new entry if necessary, then it makes sure that the TargetDomain is among the set of target domains in this entry.
 * For each <TargetDomain, ExtraMass> Tuple, it adds ExtraMass to the mass of the entry returned by SourceDomainMap.get(TargetDomain).
 * For each <FakeDomain, EpsilonMassPortion> Tuple, it distributes EpsilonMassPortion among all of the entries in SourceDomainMap.
