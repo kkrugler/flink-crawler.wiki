@@ -1,23 +1,23 @@
-Here are some instructions that are mostly based on [Quickstart>Start a Local Flink Cluster](https://ci.apache.org/projects/flink/flink-docs-release-1.3/quickstart/setup_quickstart.html#start-a-local-flink-cluster) on the Flink site, trying to accomplish the same thing as I was doing in EMR (see [Running flink crawler using EMR's Flink Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-Configuration)).
+Here are some instructions that are mostly based on [Quickstart>Start a Local Flink Cluster](https://ci.apache.org/projects/flink/flink-docs-release-1.4/quickstart/setup_quickstart.html#start-a-local-flink-cluster) on the Flink site, trying to accomplish the same thing as I was doing in EMR (see [Running flink crawler using EMR's Flink Configuration](https://github.com/ScaleUnlimited/flink-crawler/wiki/Running-flink-crawler-using-EMR's-Flink-Configuration)).
 
 ### Initial Setup
 
-1. [Download](https://archive.apache.org/dist/flink/flink-1.3.1/flink-1.3.1-bin-hadoop27-scala_2.11.tgz) and unzip flink-1.3.1 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to ~/Tools/flink-1.3.1/).
+1. [Download](http://www.apache.org/dyn/closer.lua/flink/flink-1.4.0/flink-1.4.0-bin-hadoop27-scala_2.11.tgz) and unzip flink-1.4.0 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to `~/Tools/flink-1.4.0/`).
 1. Update the `conf/flink-conf.yaml` file inside of your flink distribution directory. The `taskmanager.numberOfTaskSlots` property should be set to `10`.
 1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add a line like `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG` to control logging for our code.
 
 ### Starting Flink
 
-1. Switch to your flink distribution directory (e.g., `cd ~/Tools/flink-1.3.1`) and run `./bin/start-local.sh` to launch Flink.
+1. Switch to your flink distribution directory (e.g., `cd ~/Tools/flink-1.4.0`) and run `./bin/start-local.sh` to launch Flink.
 1. Point your browser at http://localhost:8081 and verify that you can see the Apache Flink Web Dashboard.
 
 ### Running flink-crawler
 
 1. Switch directories to your flink-crawler project (e.g., `cd ~/Projects/flink-crawler`) and then run `mvn clean package` to build `./target/flink-crawler-tool-1.0-SNAPSHOT.jar`.
-1. Create a set of seed URLs to crawl from (e.g., ~/Desktop/flink/seed-urls.txt or ~/Desktop/flink/common-crawl-seed-urls.txt).
+1. Create a set of seed URLs to crawl from (e.g., `~/Downloads/flink/seed-urls.txt` or `~/Downloads/flink/common-crawl-seed-urls.txt`).
 1. Launch the crawler by running (from the flink distribution directory) one of these two commans:
-    * normal - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls ~/Desktop/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Desktop/flink/test-content.txt`
-    * Common Crawl - `./bin/flink run ~/Projects/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Desktop/flink/common-crawl-cache -seedurls ~/Desktop/flink/common-crawl-seed-urls.txt -maxfetchers 10 -forcecrawldelay 0 -maxcontentsize 100000 -outputfile ~/Desktop/flink/common-crawl-content.txt`
+    * normal - `./bin/flink run <path-to-flink-crawler>/target/flink-crawler-tool-1.0-SNAPSHOT.jar -seedurls ~/Downloads/flink/seed-urls.txt -singledomain scaleunlimited.com -maxfetchers 1 -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Downloads/flink/test-content.txt`
+    * Common Crawl - `./bin/flink run <path-to-flink-crawler>/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Downloads/flink/common-crawl-cache -seedurls ~/Downloads/flink/common-crawl-seed-urls.txt -maxfetchers 10 -forcecrawldelay 0 -maxcontentsize 100000 -outputfile ~/Downloads/flink/common-crawl-content.txt`
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
 1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file. This contains the output from the flink-crawler code. The `flink-<username>-jobmanager-<blah>.out` file is usually empty, but if you force a thread dump via `kill -QUIT <pid>` then this is where the output goes.
 
