@@ -4,7 +4,7 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 
 1. [Download](http://www.apache.org/dyn/closer.lua/flink/flink-1.4.0/flink-1.4.0-bin-hadoop27-scala_2.11.tgz) and unzip flink-1.4.0 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to `~/Tools/flink-1.4.0/`).
 1. Update the `conf/flink-conf.yaml` file inside of your flink distribution directory. The `taskmanager.numberOfTaskSlots` property should be set to `10`.
-1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add a line like `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG` to control logging for our code.
+1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add a line like `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG` to control logging for our code. You might want to add `log4j.logger.com.amazonaws.services.s3.internal.S3AbortableInputStream=ERROR` to suppress a bogus warning from AWS code.
 
 ### Starting Flink
 
