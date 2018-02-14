@@ -36,4 +36,4 @@ The instructions below are written with the intention of all files that are need
 
 To stop the job, you can click the Cancel button on the Flink Job Manager UI and when you are done make sure to terminate the cluster.
 
-**Note:** [Flink has its own config/log4j.properties](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204), so modify that file directly in order to control the log level, etc. (i.e., any log4j.properties file in flink-crawler-tool-1.0-SNAPSHOT.jar will be ignored.)
+**Note:** Flink has its own `config/log4j.properties` file, so modify that file directly in order to control the log level, etc. (i.e., the `log4j.properties` file in `flink-crawler-tool-1.0-SNAPSHOT.jar` will be ignored.)
