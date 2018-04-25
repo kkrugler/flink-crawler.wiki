@@ -2,7 +2,8 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 
 ### Initial Setup
 
-1. [Download](http://www.apache.org/dyn/closer.lua/flink/flink-1.4.0/flink-1.4.0-bin-hadoop27-scala_2.11.tgz) and unzip flink-1.4.0 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to `~/Tools/flink-1.4.0/`).
+1. **Note:** While we're using Flink 1.5-SNAPSHOT, you'll need to download and unzip the distribution from S3 that Schmed built from source on 2018-04-25 (flink-1.5-SNAPSHOT.tar.gz in bucket su-flink-crawler) somewhere on your local workstation (e.g., to `~/Tools/flink-1.5-SNAPSHOT/`).
+After the official release, you'll instead navigate from the [Flink 1.5 Download page](http://flink.apache.org/downloads.html) to download and unzip flink-1.5.0 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to `~/Tools/flink-1.5.0/`).
 1. Update the `conf/flink-conf.yaml` file inside of your flink distribution directory. The `taskmanager.numberOfTaskSlots` property should be set to `10`.
 1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add lines like:
 ```
@@ -25,7 +26,7 @@ log4j.logger.org.apache.http.client.protocol.ResponseProcessCookies=ERROR
 
 ### Starting Flink
 
-1. Switch to your flink distribution directory (e.g., `cd ~/Tools/flink-1.4.0`) and run `./bin/start-local.sh` to launch Flink.
+1. Switch to your flink distribution directory (e.g., `cd ~/Tools/flink-1.5-SNAPSHOT`) and run `./bin/start-cluster.sh` to launch Flink.
 1. Point your browser at http://localhost:8081 and verify that you can see the Apache Flink Web Dashboard.
 
 ### Running flink-crawler
@@ -38,11 +39,11 @@ log4j.logger.org.apache.http.client.protocol.ResponseProcessCookies=ERROR
     * HTML only - you can add `-htmlonly` to either command above to skip files that aren't HTML.
     * Parallelism - you can add `-parallelism <n>` to increase the parallelism, but without a much bigger chunk of memory allocated for the Task Manager, it's likely you won't be able to set this to more than 2.
 1. Assuming you don't run into timeout problems (e.g., your internet connection can't download another chunk of the Common Crawl data from S3 within the 2-minute timeout), you should see text content continuously streaming into your output file. There will be lots of output in the Task Manager logs complaining about site maps that switch protocols, etc.
-1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-jobmanager-<blah>.log` file. This contains the output from the flink-crawler code. The `flink-<username>-jobmanager-<blah>.out` file is usually empty, but if you force a thread dump via `kill -QUIT <pid>` then this is where the output goes.
+1. To view logs, `cd <flink installation dir>/log/` directory, then open the most recent `flink-<username>-taskexecutor-<blah>.log` file. This contains the output from the flink-crawler code. The `flink-<username>-taskexecutor-<blah>.out` file is usually empty, but if you force a thread dump via `kill -QUIT <pid>` then this is where the output goes.
 
 ### Stopping Flink
 
-1. When you're done, shut down the flink environment by running `./bin/stop-local.sh` from inside of the flink distribution directory.
+1. When you're done, shut down the flink environment by running `./bin/stop-cluster.sh` from inside of the flink distribution directory.
 1. Sometimes this doesn't work (it will say `No jobmanager daemon to stop on host <name of your system>`). In that case you need to run `ps auxwww | grep "flink"` and see if it lists the Flink process (it will have the parameter `org.apache.flink.runtime.jobmanager.JobManager` somewhere in the command line). If that exists, run `kill -9 <pid>`.
 
 ### Typical Dev Flow
