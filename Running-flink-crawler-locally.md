@@ -2,7 +2,7 @@ Here are some instructions that are mostly based on [Quickstart>Start a Local Fl
 
 ### Initial Setup
 
-1. **Note:** While we're using Flink 1.5-SNAPSHOT, you'll need to download and unzip the distribution from S3 that Schmed built from source on 2018-04-25 (flink-1.5-SNAPSHOT.tar.gz in bucket su-flink-crawler) somewhere on your local workstation (e.g., to `~/Tools/flink-1.5-SNAPSHOT/`).
+1. **Note:** While we're using Flink 1.5-SNAPSHOT, you'll need to download and unzip the distribution from S3 that Schmed built from the Flink 1.5 source (at change 89d7e9c4e321e514b8a48311df9fa10533677940) on 2018-04-25 (flink-1.5-SNAPSHOT.tar.gz in bucket su-flink-crawler) somewhere on your local workstation (e.g., to `~/Tools/flink-1.5-SNAPSHOT/`).
 After the official release, you'll instead navigate from the [Flink 1.5 Download page](http://flink.apache.org/downloads.html) to download and unzip flink-1.5.0 for Hadoop 2.7/Scala 2.11 somewhere on your local workstation (e.g., to `~/Tools/flink-1.5.0/`).
 1. Update the `conf/flink-conf.yaml` file inside of your flink distribution directory. The `taskmanager.numberOfTaskSlots` property should be set to `10`.
 1. To control logging, you need to modify the `conf/log4j.properties` file (any `log4j.properties` file inside the `flink-crawler-tool-1.0-SNAPSHOT.jar` [will be ignored](https://stackoverflow.com/documentation/apache-flink/9713/logging#t=201709201907316453204)). For example, you could add lines like:
