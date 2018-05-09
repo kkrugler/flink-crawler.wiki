@@ -8,6 +8,7 @@ Checkout the master branch of http-fetcher and build and install it to your loca
 
 ```
 git clone https://github.com/crawler-commons/http-fetcher.git
+cd http-fetcher
 mvn install
 ```
 
