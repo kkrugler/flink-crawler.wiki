@@ -33,7 +33,7 @@ log4j.logger.org.apache.http.client.protocol.ResponseProcessCookies=ERROR
 
 1. Switch directories to your flink-crawler project (e.g., `cd ~/Projects/flink-crawler`) and then run `mvn clean package` to build `./target/flink-crawler-tool-1.0-SNAPSHOT.jar`.
 1. Create a set of seed URLs to crawl from (e.g., `~/Downloads/flink-crawler/seed-urls.txt` or `~/Downloads/flink-crawler/common-crawl-seed-urls.txt`).
-1. Launch the crawler by running (from the flink distribution directory) one of these two commands:
+1. Launch the crawler by running one of these two commands (from the flink distribution directory, otherwise your job may lose its connection to the Job Manager):
     * normal - `./bin/flink run <path-to-flink-crawler>/target/flink-crawler-tool-1.0-SNAPSHOT.jar -agent <agent-name>,<agent-email>,<agent-website> -seedurls ~/Downloads/flink-crawler/seed-urls.txt -singledomain scaleunlimited.com -defaultcrawldelay 300000 -maxcontentsize 8000 -outputfile ~/Downloads/flink-crawler/test-content.txt`
     * Common Crawl - `./bin/flink run <path-to-flink-crawler>/flink-crawler/target/flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir ~/Downloads/flink-crawler/common-crawl-cache -seedurls ~/Downloads/flink-crawler/common-crawl-seed-urls.txt -forcecrawldelay 0 -maxcontentsize 100000 -outputfile ~/Downloads/flink-crawler/common-crawl-content.txt`
     * HTML only - you can add `-htmlonly` to either command above to skip files that aren't HTML.
